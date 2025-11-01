@@ -1,0 +1,5 @@
+{
+  "name": "Embroidery Digitizer Pro",
+  "description": "An AI-powered assistant to digitize, convert, and optimize embroidery files. Upload images or machine files (DST, PES, etc.) to generate professional-quality EMB files and other formats, complete with stitch simulation previews.",
+  "requestFramePermissions": []
+}
