@@ -1,4 +1,3 @@
-
 import React, { useState, useCallback } from 'react';
 import { Header } from './components/Header';
 import { FileUpload } from './components/FileUpload';
@@ -52,7 +51,7 @@ const App: React.FC = () => {
       setProcessingResult(result);
     } catch (e: any) {
       console.error(e);
-      setError('An error occurred during processing. Please try again.');
+      setError(e.message || 'An error occurred during processing. Please try again.');
     } finally {
       setIsProcessing(false);
     }

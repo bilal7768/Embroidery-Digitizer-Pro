@@ -18,7 +18,16 @@ const FileIcon = () => (
      <svg xmlns="http://www.w3.org/2000/svg" className="h-full w-full text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
     </svg>
-)
+);
+
+const simpleMarkdownToHtml = (text: string) => {
+  return text
+    .trim()
+    .replace(/^## (.*$)/gim, '<h2>$1</h2>')
+    .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\n/g, '<br />');
+};
 
 export const ResultsPanel: React.FC<ResultsPanelProps> = ({ result, fileName, previewUrl, onReset }) => {
   const handleDownload = (format: string) => {
@@ -80,8 +89,8 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({ result, fileName, pr
         {/* Right Column: Processing Details */}
         <div className="md:col-span-2">
            <div 
-             className="prose prose-invert prose-headings:text-cyan-400 prose-headings:font-semibold prose-p:text-slate-300 prose-ul:text-slate-300 prose-li:marker:text-cyan-400" 
-             dangerouslySetInnerHTML={{ __html: result.description.replace(/(\d\.)/g, '<br/><strong>$1</strong>') }}
+             className="prose prose-invert max-w-none prose-headings:text-cyan-400 prose-p:text-slate-300"
+             dangerouslySetInnerHTML={{ __html: simpleMarkdownToHtml(result.description) }}
            />
         </div>
       </div>

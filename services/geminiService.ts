@@ -66,13 +66,13 @@ Optional Formats: DST, PES, EXP, JEF
 };
 
 export const digitizeFile = async (file: File, mode: UploadMode): Promise<string> => {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-
-    const fileName = file.name;
-    const fileExtension = fileName.split('.').pop()?.toLowerCase() || '';
-    const prompt = getPrompt(fileName, fileExtension, mode);
-
     try {
+        const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+
+        const fileName = file.name;
+        const fileExtension = fileName.split('.').pop()?.toLowerCase() || '';
+        const prompt = getPrompt(fileName, fileExtension, mode);
+
         const response = await ai.models.generateContent({
             model: 'gemini-2.5-flash',
             contents: prompt,
@@ -80,6 +80,12 @@ export const digitizeFile = async (file: File, mode: UploadMode): Promise<string
         return response.text;
     } catch (error) {
         console.error("Error calling Gemini API:", error);
-        throw new Error("Failed to get a response from the AI model.");
+        let errorMessage = "Failed to process the request. ";
+        if (error instanceof Error && error.message.includes('API key not valid')) {
+             errorMessage += "Your API key is not valid. Please check your environment variables configuration.";
+        } else {
+            errorMessage += "This could be due to a network issue or a misconfigured API key. Please try again.";
+        }
+        throw new Error(errorMessage);
     }
 };
