@@ -1,4 +1,3 @@
-
 import { GoogleGenAI } from "@google/genai";
 import { UploadMode } from '../types';
 
@@ -67,9 +66,6 @@ Optional Formats: DST, PES, EXP, JEF
 };
 
 export const digitizeFile = async (file: File, mode: UploadMode): Promise<string> => {
-    if (!process.env.API_KEY) {
-        throw new Error("API_KEY environment variable is not set.");
-    }
     const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
     const fileName = file.name;
