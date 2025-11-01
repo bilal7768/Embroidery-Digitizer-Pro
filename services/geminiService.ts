@@ -81,8 +81,9 @@ export const digitizeFile = async (file: File, mode: UploadMode): Promise<string
     } catch (error) {
         console.error("Error calling Gemini API:", error);
         let errorMessage = "Failed to process the request. ";
-        if (error instanceof Error && error.message.includes('API key not valid')) {
-             errorMessage += "Your API key is not valid. Please check your environment variables configuration.";
+        // This error message is more specific for deployed environments
+        if (error instanceof Error && (error.message.includes('API key not valid') || error.message.includes('permission denied'))) {
+             errorMessage += "Your API key is invalid or missing. Please ensure it is correctly configured in your deployment environment variables.";
         } else {
             errorMessage += "This could be due to a network issue or a misconfigured API key. Please try again.";
         }
